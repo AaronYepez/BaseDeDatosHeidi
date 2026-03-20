@@ -1,0 +1,72 @@
+----------------------------------------------------------
+-- Host: 127.0.0.1
+-- Versión del servidor: 8.4.7 - MySQL Community Server - GPL
+-- SO del servidor: Win64
+-- HeidiSQL Versión: 12.14.0.7165
+----------------------------------------------------------
+
+/*!40101 ESTABLECER @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 ESTABLECER NOMBRES utf8 */;
+/*!50503 ESTABLECER NOMBRES utf8mb4 */;
+/*!40103 ESTABLECER @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 ESTABLECER ZONA_HORARIA='+00:00' */;
+/*!40014 ESTABLECER @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 ESTABLECER @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 ESTABLECER @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+
+-- Volcando estructura de base de datos para tareas
+CREATE DATABASE IF NOT EXISTS `tareas` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `tareas`;
+
+-- Volcando estructura para tabla tareas.tareas
+CREAR TABLA SI NO EXISTE `tareas` (
+  `id_tarea` entero NO NULO AUTO_INCREMENTO,
+  `id_usuario` entero NO NULO,
+  `titulo` varchar(200) COLLATE utf8mb4_unicode_ci NO NULO,
+  `descripcion` texto COLLATE utf8mb4_unicode_ci,
+  `fecha_creacion` marca de tiempo NULL PREDETERMINADO MARCA_DE_TIEMPO_ACTUAL,
+  fecha `fecha_limite` DEFAULT NULL,
+  tiempo `hora_limite` DEFAULT NULL,
+  `estado` enum('pendiente','en_progreso','completada','cancelada') COLLATE utf8mb4_unicode_ci DEFAULT 'pendiente',
+  `clasificacion` enum('personal','trabajo','estudio','hogar','salud','otro') COLLATE utf8mb4_unicode_ci DEFAULT 'personal',
+  `prioridad` enum('baja','media','alta') COLLATE utf8mb4_unicode_ci DEFAULT 'media',
+  `completada` tinyint DEFAULT '0',
+  `fecha_completada` marca de tiempo NULL DEFAULT NULL,
+  CLAVE PRIMARIA (`id_tarea`),
+  CLAVE `idx_usuario` (`id_usuario`),
+  CLAVE `idx_estado` (`estado`),
+  CLAVE `idx_clasificacion` (`clasificacion`)
+) MOTOR=MyISAM CONJUNTO DE CARACTERES PREDETERMINADO=utf8mb4 COLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tareas.tareas: 0 filas
+ELIMINAR DE `tareas`;
+/*!40000 ALTER TABLE `tareas` DISABLE KEYS */;
+/*!40000 ALTER TABLE `tareas` ENABLE KEYS */;
+
+-- Volcando estructura para tabla tareas.usuario
+CREAR TABLA SI NO EXISTE `usuario` (
+  `id_usuario` entero NO NULO AUTO_INCREMENTO,
+  `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `apellido` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telefono` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fecha_registro` marca de tiempo NULL PREDETERMINADO MARCA_DE_TIEMPO_ACTUAL,
+  `ultimo_acceso` marca de tiempo NULL DEFAULT NULL,
+  `activo` tinyint(1) DEFAULT '1',
+  `foto_perfil` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  CLAVE PRIMARIA (`id_usuario`),
+  CLAVE ÚNICA `email` (`email`)
+) MOTOR=MyISAM CONJUNTO DE CARACTERES PREDETERMINADO=utf8mb4 COLATE=utf8mb4_unicode_ci;
+
+-- Volcando datos para la tabla tareas.usuario: 0 filas
+ELIMINAR DE `usuario`;
+/*!40000 ALTER TABLE `usuario` DISABLE KEYS */;
+/*!40000 ALTER TABLE `usuario` ENABLE KEYS */;
+
+/*!40103 ESTABLECER ZONA_HORARIA=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 ESTABLECER SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 ESTABLECER COMPROBACIONES_DE_CLAVE_EXTRANJERA=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 ESTABLECER CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 ESTABLECER SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
